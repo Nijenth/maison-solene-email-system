@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Maison Sol&egrave;ne — Luxury DTC Email Design System (Live HTML Showcase)</title>
+  <title>Maison Sol&egrave;ne — Luxury DTC Email Design System (Live Inbox Preview)</title>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -15,7 +15,10 @@
       --chalk: #FCFBF8;
       --limestone: #F6F3EE;
       --stone: #EAE4DA;
-      --canvas: #ECE7DF;
+      --canvas: #F0F4F9;
+      --gmail-border: #E1E5EA;
+      --gmail-text: #1F1F1F;
+      --gmail-muted: #5E5E5E;
       --text-body: #3D3934;
       --text-muted: #6C675F;
     }
@@ -32,7 +35,7 @@
 
     .app {
       display: grid;
-      grid-template-columns: 330px 1fr;
+      grid-template-columns: 310px 1fr;
       height: 100vh;
       overflow: hidden;
     }
@@ -48,7 +51,7 @@
     }
 
     .brand-header {
-      padding: 28px 26px 22px 26px;
+      padding: 26px 24px 20px 24px;
       border-bottom: 1px solid var(--ink-border);
     }
 
@@ -65,22 +68,22 @@
 
     .brand-title {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 26px;
-      line-height: 32px;
+      font-size: 25px;
+      line-height: 31px;
       font-weight: 500;
       color: var(--chalk);
       margin-bottom: 8px;
     }
 
     .brand-sub {
-      font-size: 13px;
-      line-height: 20px;
+      font-size: 12.5px;
+      line-height: 19px;
       color: #D5CEC4;
       font-weight: 400;
     }
 
     .campaign-list {
-      padding: 14px 12px;
+      padding: 12px 10px;
       flex: 1;
       display: flex;
       flex-direction: column;
@@ -93,13 +96,14 @@
       background: transparent;
       border: 1px solid transparent;
       color: #EAE4DC;
-      padding: 12px 14px;
+      padding: 11px 13px;
       cursor: pointer;
       transition: background 0.15s ease, border-color 0.15s ease;
       display: flex;
       align-items: flex-start;
-      gap: 12px;
+      gap: 11px;
       font-family: inherit;
+      border-radius: 6px;
     }
 
     .campaign-btn:hover {
@@ -107,41 +111,38 @@
     }
 
     .campaign-btn.active {
-      background: rgba(252, 251, 248, 0.11);
-      border-color: rgba(252, 251, 248, 0.22);
+      background: rgba(252, 251, 248, 0.12);
+      border-color: rgba(252, 251, 248, 0.24);
     }
 
     .campaign-num {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 16px;
+      font-size: 15px;
       line-height: 20px;
       font-weight: 600;
       color: var(--oxblood-soft);
-      min-width: 24px;
+      min-width: 22px;
     }
 
-    .campaign-info {
-      flex: 1;
-      min-width: 0;
-    }
+    .campaign-info { flex: 1; min-width: 0; }
 
     .campaign-name {
-      font-size: 14px;
-      line-height: 20px;
+      font-size: 13.5px;
+      line-height: 19px;
       font-weight: 600;
       color: var(--chalk);
       margin-bottom: 2px;
     }
 
     .campaign-role {
-      font-size: 11.5px;
-      line-height: 16px;
+      font-size: 11px;
+      line-height: 15px;
       color: #B8AFA2;
       font-weight: 500;
     }
 
     .sidebar-footer {
-      padding: 18px 24px 22px 24px;
+      padding: 16px 22px 20px 22px;
       border-top: 1px solid var(--ink-border);
       background: var(--ink-deep);
     }
@@ -149,11 +150,11 @@
     .spec-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px 14px;
+      gap: 10px 12px;
     }
 
     .spec-item {
-      font-size: 11.5px;
+      font-size: 11px;
       line-height: 16px;
       color: #D5CEC4;
     }
@@ -162,10 +163,10 @@
       display: block;
       color: var(--chalk);
       font-weight: 600;
-      font-size: 12.5px;
+      font-size: 12px;
     }
 
-    /* MAIN VIEWPORT AREA */
+    /* MAIN AREA */
     .main {
       display: flex;
       flex-direction: column;
@@ -174,37 +175,51 @@
       background: var(--canvas);
     }
 
+    /* TOP SWITCHER BAR */
     .toolbar {
-      background: var(--chalk);
-      border-bottom: 1px solid #D3CBBF;
-      padding: 14px 28px;
+      background: #F6F8FC;
+      border-bottom: 1px solid var(--gmail-border);
+      padding: 10px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 20px;
+      gap: 16px;
       flex-wrap: wrap;
     }
 
-    .inbox-meta {
-      min-width: 0;
-      flex: 1;
-    }
-
-    .inbox-subject {
+    .mail-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       font-size: 15px;
-      line-height: 21px;
       font-weight: 600;
-      color: var(--ink);
-      margin-bottom: 2px;
+      color: var(--gmail-text);
     }
 
-    .inbox-preview {
+    .mail-logo-pill {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--ink);
+      color: var(--chalk);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', Georgia, serif;
       font-size: 13px;
-      line-height: 18px;
-      color: var(--text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-weight: 600;
+    }
+
+    .mail-search-mock {
+      background: #EAF1FB;
+      color: #5E5E5E;
+      font-size: 13px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      min-width: 240px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .controls {
@@ -216,8 +231,10 @@
 
     .seg-group {
       display: inline-flex;
-      border: 1px solid #C9C0B3;
-      background: var(--limestone);
+      border: 1px solid #CFD6E0;
+      background: #FFFFFF;
+      border-radius: 8px;
+      overflow: hidden;
     }
 
     .seg-btn {
@@ -227,15 +244,13 @@
       font-family: inherit;
       font-size: 12px;
       font-weight: 600;
-      letter-spacing: 1px;
+      letter-spacing: 0.6px;
       text-transform: uppercase;
-      color: var(--text-body);
+      color: #444746;
       cursor: pointer;
     }
 
-    .seg-btn:hover {
-      background: rgba(22, 34, 44, 0.06);
-    }
+    .seg-btn:hover { background: #F1F3F4; }
 
     .seg-btn.active {
       background: var(--ink);
@@ -244,91 +259,357 @@
 
     .open-link {
       display: inline-block;
-      padding: 8px 14px;
+      padding: 8px 13px;
       font-size: 12px;
       font-weight: 600;
-      letter-spacing: 1px;
+      letter-spacing: 0.6px;
       text-transform: uppercase;
       color: var(--ink);
-      border: 1px solid var(--ink);
+      border: 1px solid #CFD6E0;
+      background: #FFFFFF;
+      border-radius: 8px;
       text-decoration: none;
     }
 
     .open-link:hover {
       background: var(--ink);
       color: var(--chalk);
+      border-color: var(--ink);
     }
 
-    /* PREVIEW STAGE */
+    /* STAGE */
     .stage {
       flex: 1;
       overflow: auto;
-      padding: 28px 24px 48px 24px;
+      padding: 18px 22px 32px 22px;
       display: flex;
       justify-content: center;
       align-items: flex-start;
     }
 
-    .frame-shell {
-      background: var(--canvas);
-      box-shadow: 0 22px 54px rgba(22, 34, 44, 0.16);
-      border: 1px solid #D3CBBF;
-      border-radius: 10px;
-      overflow: hidden;
-      transition: width 0.22s ease, border-radius 0.22s ease, padding 0.22s ease;
-      width: 860px;
-      max-width: 100%;
-    }
-
-    .frame-shell.mobile {
-      width: 414px;
-      background: var(--ink);
-      border: 0;
-      padding: 12px;
-      border-radius: 32px;
-    }
-
-    .frame-shell.hidden {
-      display: none;
-    }
-
-    .frame-shell iframe {
-      display: block;
+    /* =============================================
+       REALISTIC DESKTOP EMAIL CLIENT (GMAIL STYLE)
+       ============================================= */
+    .mail-client {
       width: 100%;
-      height: calc(100vh - 140px);
-      min-height: 760px;
+      max-width: 1120px;
+      background: #FFFFFF;
+      border-radius: 16px;
+      border: 1px solid var(--gmail-border);
+      box-shadow: 0 4px 24px rgba(16, 26, 34, 0.06);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: all 0.22s ease;
+    }
+
+    .mail-client.hidden { display: none; }
+
+    /* Desktop Action Bar */
+    .gmail-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 22px;
+      border-bottom: 1px solid #F1F3F4;
+      color: #5F6368;
+      font-size: 13px;
+    }
+
+    .gmail-icon-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .g-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      color: #444746;
+      font-size: 15px;
+      cursor: default;
+      user-select: none;
+    }
+
+    .g-nav-btn {
+      background: transparent;
       border: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      color: #444746;
+      font-size: 15px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .g-nav-btn:hover { background: #F1F3F4; }
+
+    .gmail-pager {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      color: #5F6368;
+    }
+
+    /* Desktop Subject & Sender Header */
+    .gmail-header {
+      padding: 20px 32px 16px 32px;
+    }
+
+    .gmail-subject-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .gmail-subject {
+      font-size: 21px;
+      line-height: 28px;
+      font-weight: 500;
+      color: var(--gmail-text);
+    }
+
+    .inbox-tag {
+      background: #E8EAED;
+      color: #444746;
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+
+    .gmail-sender-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .sender-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .sender-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--chalk);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
+    }
+
+    .sender-name-line {
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--gmail-text);
+    }
+
+    .sender-name-line strong { font-weight: 600; }
+
+    .sender-email {
+      color: var(--gmail-muted);
+      font-size: 12.5px;
+      margin-left: 4px;
+    }
+
+    .sender-unsub {
+      color: #1A73E8;
+      font-size: 12px;
+      font-weight: 500;
+      margin-left: 10px;
+      text-decoration: none;
+    }
+
+    .sender-to {
+      font-size: 12px;
+      color: var(--gmail-muted);
+      margin-top: 1px;
+    }
+
+    .sender-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--gmail-muted);
+      white-space: nowrap;
+    }
+
+    /* Email Body Viewport inside Desktop Client */
+    .gmail-body-wrap {
+      background: #FFFFFF;
+      padding: 8px 24px 20px 24px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .gmail-body-wrap iframe {
+      width: 100%;
+      max-width: 720px;
+      height: calc(100vh - 315px);
+      min-height: 620px;
+      border: 0;
+      display: block;
       background: #ECE7DF;
+      border-radius: 4px;
     }
 
-    .frame-shell.mobile iframe {
-      border-radius: 22px;
-      height: 740px;
-      min-height: 740px;
+    /* Desktop Reply/Forward Bar */
+    .gmail-footer-actions {
+      padding: 14px 32px 20px 86px;
+      display: flex;
+      gap: 12px;
+      border-top: 1px solid #F1F3F4;
     }
 
-    /* DESIGN SYSTEM PANEL */
+    .reply-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid #747775;
+      border-radius: 999px;
+      padding: 7px 18px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #444746;
+      background: #FFFFFF;
+    }
+
+    /* =============================================
+       REALISTIC MOBILE EMAIL APP (IPHONE BEZEL)
+       ============================================= */
+    .mobile-status-bar { display: none; }
+
+    .mail-client.mobile {
+      width: 414px;
+      max-width: 100%;
+      background: #14181D;
+      border-radius: 46px;
+      padding: 12px;
+      border: 0;
+      box-shadow: 0 28px 64px rgba(16, 26, 34, 0.28);
+    }
+
+    .mail-client.mobile .mobile-inner {
+      background: #FFFFFF;
+      border-radius: 35px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mail-client.mobile .mobile-status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 24px 8px 24px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #1F1F1F;
+      background: #FFFFFF;
+    }
+
+    .dynamic-island {
+      width: 96px;
+      height: 24px;
+      background: #14181D;
+      border-radius: 999px;
+    }
+
+    .mail-client.mobile .gmail-actions {
+      padding: 6px 16px 8px 16px;
+    }
+
+    .mail-client.mobile .gmail-pager { display: none; }
+
+    .mail-client.mobile .gmail-header {
+      padding: 10px 16px 12px 16px;
+    }
+
+    .mail-client.mobile .gmail-subject-row {
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .mail-client.mobile .gmail-subject {
+      font-size: 16px;
+      line-height: 21px;
+    }
+
+    .mail-client.mobile .sender-avatar {
+      width: 34px;
+      height: 34px;
+      font-size: 12.5px;
+    }
+
+    .mail-client.mobile .sender-email,
+    .mail-client.mobile .sender-unsub,
+    .mail-client.mobile .sender-right { display: none; }
+
+    .mail-client.mobile .gmail-body-wrap {
+      padding: 0;
+    }
+
+    .mail-client.mobile .gmail-body-wrap iframe {
+      max-width: 100%;
+      width: 390px;
+      height: 600px;
+      min-height: 600px;
+      border-radius: 0;
+    }
+
+    .mail-client.mobile .gmail-footer-actions {
+      padding: 10px 16px 14px 16px;
+      justify-content: center;
+    }
+
+    .mail-client.mobile .reply-pill {
+      padding: 6px 14px;
+      font-size: 12px;
+    }
+
+    /* =============================================
+       DESIGN SYSTEM PANEL
+       ============================================= */
     .system-panel {
       display: none;
-      width: 920px;
+      width: 960px;
       max-width: 100%;
       background: var(--chalk);
       border: 1px solid #D3CBBF;
-      box-shadow: 0 22px 54px rgba(22, 34, 44, 0.14);
-      padding: 40px 44px 46px 44px;
+      border-radius: 12px;
+      box-shadow: 0 18px 46px rgba(22, 34, 44, 0.12);
+      padding: 38px 42px 44px 42px;
     }
 
-    .system-panel.visible {
-      display: block;
-    }
+    .system-panel.visible { display: block; }
 
     .sys-header {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
       border-bottom: 1px solid #DDD6CA;
-      padding-bottom: 22px;
-      margin-bottom: 30px;
+      padding-bottom: 20px;
+      margin-bottom: 28px;
       gap: 20px;
       flex-wrap: wrap;
     }
@@ -344,8 +625,8 @@
 
     .sys-title {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 32px;
-      line-height: 38px;
+      font-size: 31px;
+      line-height: 37px;
       font-weight: 500;
       color: var(--ink);
     }
@@ -360,13 +641,8 @@
       padding: 9px 15px;
     }
 
-    .sys-section {
-      margin-bottom: 34px;
-    }
-
-    .sys-section:last-child {
-      margin-bottom: 0;
-    }
+    .sys-section { margin-bottom: 32px; }
+    .sys-section:last-child { margin-bottom: 0; }
 
     .sys-label {
       font-size: 11.5px;
@@ -377,7 +653,6 @@
       margin-bottom: 14px;
     }
 
-    /* Klaviyo Strategy Grid */
     .strategy-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -386,13 +661,11 @@
 
     .strategy-card {
       background: var(--limestone);
-      padding: 18px 20px;
+      padding: 17px 20px;
       border-left: 2px solid var(--ink);
     }
 
-    .strategy-card.accent {
-      border-left-color: var(--oxblood);
-    }
+    .strategy-card.accent { border-left-color: var(--oxblood); }
 
     .strategy-key {
       font-size: 11px;
@@ -410,7 +683,6 @@
       font-weight: 500;
     }
 
-    /* Layout Blueprint Stack */
     .anatomy-list {
       display: flex;
       flex-direction: column;
@@ -465,11 +737,10 @@
       flex-shrink: 0;
     }
 
-    /* Tokens Grid */
     .tokens-grid {
       display: grid;
       grid-template-columns: 1.15fr 1fr;
-      gap: 28px;
+      gap: 26px;
       align-items: start;
     }
 
@@ -486,17 +757,9 @@
       transition: transform 0.12s ease;
     }
 
-    .swatch-card:hover {
-      transform: translateY(-2px);
-    }
-
-    .swatch-fill {
-      height: 56px;
-    }
-
-    .swatch-meta {
-      padding: 9px 10px;
-    }
+    .swatch-card:hover { transform: translateY(-2px); }
+    .swatch-fill { height: 54px; }
+    .swatch-meta { padding: 9px 10px; }
 
     .swatch-name {
       font-size: 12px;
@@ -513,15 +776,15 @@
 
     .type-specimen {
       background: var(--limestone);
-      padding: 22px 24px;
+      padding: 20px 22px;
       border-left: 3px solid var(--oxblood);
       margin-bottom: 14px;
     }
 
     .type-h {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 26px;
-      line-height: 32px;
+      font-size: 25px;
+      line-height: 31px;
       font-weight: 500;
       color: var(--ink);
       margin-bottom: 8px;
@@ -545,25 +808,25 @@
     .eng-row {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
+      gap: 10px;
     }
 
     .eng-card {
       background: var(--ink);
       color: var(--chalk);
-      padding: 16px 16px;
+      padding: 15px 14px;
     }
 
     .eng-num {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 500;
       margin-bottom: 4px;
     }
 
     .eng-lbl {
-      font-size: 11px;
-      letter-spacing: 1.2px;
+      font-size: 10.5px;
+      letter-spacing: 1.1px;
       text-transform: uppercase;
       color: #DFD8CC;
       font-weight: 600;
@@ -583,10 +846,13 @@
         padding: 10px 12px;
       }
       .campaign-btn { min-width: 200px; }
-      .sidebar-footer { display: none; }
+      .sidebar-footer, .mail-search-mock { display: none; }
       .main { height: auto; overflow: visible; }
-      .frame-shell iframe { height: 82vh; }
-      .system-panel { padding: 26px 22px; }
+      .gmail-header { padding: 14px 16px; }
+      .gmail-body-wrap { padding: 4px 8px; }
+      .gmail-body-wrap iframe { height: 76vh; }
+      .gmail-footer-actions { padding: 12px 16px; }
+      .system-panel { padding: 24px 20px; }
       .strategy-grid, .tokens-grid, .eng-row { grid-template-columns: 1fr; }
       .anatomy-row { grid-template-columns: 36px 1fr; }
       .surface-pill { justify-content: flex-start; }
@@ -597,9 +863,9 @@
   <div class="app">
     <aside class="sidebar">
       <div class="brand-header">
-        <div class="brand-eyebrow">MAISON SOL&Egrave;NE <span>&middot;</span> LIVE HTML</div>
+        <div class="brand-eyebrow">MAISON SOL&Egrave;NE <span>&middot;</span> LIVE INBOX</div>
         <h1 class="brand-title">Retention Email Suite</h1>
-        <p class="brand-sub">8 responsive luxury DTC campaigns engineered for Klaviyo &amp; Shopify. Inspect live Desktop, Mobile, and Design System specs.</p>
+        <p class="brand-sub">8 responsive luxury DTC campaigns engineered for Klaviyo &amp; Shopify. Preview inside a live desktop or mobile email client.</p>
       </div>
 
       <nav class="campaign-list" id="campaignList" aria-label="Email campaigns"></nav>
@@ -616,9 +882,10 @@
 
     <main class="main">
       <header class="toolbar">
-        <div class="inbox-meta">
-          <div class="inbox-subject" id="subjectLine">Resort 2027: The Limestone Study</div>
-          <div class="inbox-preview" id="previewLine">Sculptural womenswear from Antwerp in unbleached Belgian linen, double-faced slate wool, and matte silk.</div>
+        <div class="mail-brand">
+          <span class="mail-logo-pill">M</span>
+          <span>Inbox Preview</span>
+          <div class="mail-search-mock" id="searchPreview">&#128269; Search mail &mdash; Maison Sol&egrave;ne</div>
         </div>
 
         <div class="controls">
@@ -632,10 +899,73 @@
       </header>
 
       <section class="stage">
-        <div class="frame-shell" id="frameShell">
-          <iframe id="emailFrame" title="Email Preview" src="01-launch/index-editorial.html"></iframe>
+        <!-- REALISTIC EMAIL CLIENT (SWITCHES BETWEEN DESKTOP GMAIL & MOBILE IPHONE APP) -->
+        <div class="mail-client" id="mailClient">
+          <div class="mobile-inner">
+            <!-- Mobile-only iOS Status Bar -->
+            <div class="mobile-status-bar">
+              <span>9:41</span>
+              <div class="dynamic-island"></div>
+              <span>5G &nbsp;&#9646;</span>
+            </div>
+
+            <!-- Inbox Action Toolbar -->
+            <div class="gmail-actions">
+              <div class="gmail-icon-row">
+                <span class="g-icon" title="Back">&larr;</span>
+                <span class="g-icon" title="Archive">&#128229;</span>
+                <span class="g-icon" title="Delete">&#128465;</span>
+                <span class="g-icon" title="Mark unread">&#9993;</span>
+              </div>
+              <div class="gmail-pager">
+                <span id="pagerText">1 of 8</span>
+                <button class="g-nav-btn" id="btnPrev" type="button" title="Previous campaign">&lsaquo;</button>
+                <button class="g-nav-btn" id="btnNext" type="button" title="Next campaign">&rsaquo;</button>
+              </div>
+            </div>
+
+            <!-- Subject & Sender Header -->
+            <div class="gmail-header">
+              <div class="gmail-subject-row">
+                <div class="gmail-subject" id="subjectLine">Resort 2027: The Limestone Study</div>
+                <span class="inbox-tag">Inbox</span>
+              </div>
+
+              <div class="gmail-sender-row">
+                <div class="sender-left">
+                  <div class="sender-avatar">MS</div>
+                  <div>
+                    <div class="sender-name-line">
+                      <strong>Maison Sol&egrave;ne</strong>
+                      <span class="sender-email">&lt;atelier@maisonsolene.example&gt;</span>
+                      <a href="#" class="sender-unsub" onclick="return false;">Unsubscribe</a>
+                    </div>
+                    <div class="sender-to">to me &#9662;</div>
+                  </div>
+                </div>
+                <div class="sender-right">
+                  <span id="timestampLine">10:00 AM (2 hours ago)</span>
+                  <span>&#9734;</span>
+                  <span>&#8617;</span>
+                  <span>&#8942;</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Email HTML Iframe -->
+            <div class="gmail-body-wrap">
+              <iframe id="emailFrame" title="Email Preview" src="01-launch/index-editorial.html"></iframe>
+            </div>
+
+            <!-- Reply / Forward Footer -->
+            <div class="gmail-footer-actions">
+              <span class="reply-pill">&#8617; Reply</span>
+              <span class="reply-pill">&#8618; Forward</span>
+            </div>
+          </div>
         </div>
 
+        <!-- DESIGN SYSTEM & KLAVIYO STRATEGY PANEL -->
         <article class="system-panel" id="systemPanel" aria-label="Email Design System and Klaviyo Strategy">
           <div class="sys-header">
             <div>
@@ -696,7 +1026,7 @@
         name: "Collection Launch",
         role: "Resort 2027 · The Limestone Study",
         subject: "Resort 2027: The Limestone Study",
-        preview: "Sculptural womenswear from Antwerp in unbleached Belgian linen, double-faced slate wool, and matte silk.",
+        time: "10:00 AM (2 hours ago)",
         weight: "30.6 KB · ZERO CLIPPING",
         strategy: {
           goal: "Drive high-AOV first-week collection revenue while anchoring brand positioning.",
@@ -719,7 +1049,7 @@
         name: "Atelier Craft Journal",
         role: "Storytelling · 4-Step Making-Of",
         subject: "Inside the atelier: the making of the Scheldt Trench",
-        preview: "Fourteen hours of handwork in Antwerp, from double-faced slate wool to the final press.",
+        time: "11:15 AM (1 day ago)",
         weight: "24.8 KB · ZERO CLIPPING",
         strategy: {
           goal: "Justify €1,480 outerwear price point via craftsmanship proof without discounting.",
@@ -741,7 +1071,7 @@
         name: "Piece Spotlight",
         role: "Merchandising · One Piece, Three Ways",
         subject: "The Oxblood Silk Tunic, three ways",
-        preview: "Heavyweight 30-momme matte crepe de chine styled for daylight, tailored layering, and evening.",
+        time: "9:30 AM (3 days ago)",
         weight: "23.2 KB · ZERO CLIPPING",
         strategy: {
           goal: "Lift multi-item AOV by showing 3 styling occasions and direct cross-sell pairings.",
@@ -762,7 +1092,7 @@
         name: "Permanent Wardrobe",
         role: "Social Proof · Client Quotes",
         subject: "The pieces our clients return for",
-        preview: "Six permanent silhouettes and objects from Antwerp, in the words of the women who wear them.",
+        time: "2:00 PM (5 days ago)",
         weight: "26.4 KB · ZERO CLIPPING",
         strategy: {
           goal: "Convert first-time subscribers into buyers using luxury-appropriate social proof.",
@@ -784,7 +1114,7 @@
         name: "VIP Early Access",
         role: "Private Client · 48-Hour Preview",
         subject: "Private preview: Edition II opens for forty-eight hours",
-        preview: "A quiet window for private clients. Reply with your preferred piece and size to reserve.",
+        time: "8:00 AM (1 week ago)",
         weight: "22.5 KB · ZERO CLIPPING",
         strategy: {
           goal: "Reward top-tier LTV clients with zero-discount scarcity and personal concierge replies.",
@@ -805,7 +1135,7 @@
         name: "Atelier Evening RSVP",
         role: "Event Invitation · 30 Guests",
         subject: "You are invited: an evening at the Antwerp atelier",
-        preview: "Thursday, 14 January 2027 at Rue de l'Atelier 1. Champagne, archive presentation, and private fittings.",
+        time: "4:30 PM (2 weeks ago)",
         weight: "22.9 KB · ZERO CLIPPING",
         strategy: {
           goal: "Drive high-LTV offline salon attendance and private fitting appointments.",
@@ -826,7 +1156,7 @@
         name: "End-of-Season Private Sale",
         role: "Archive Markdown · Code SOLENE30",
         subject: "End-of-season private sale: up to 30% off",
-        preview: "Private access to selected previous-season pieces with code SOLENE30.",
+        time: "9:00 AM (2 weeks ago)",
         weight: "27.1 KB · ZERO CLIPPING",
         strategy: {
           goal: "Clear AW26 archive inventory at protected 25–30% markdowns without cheapening brand equity.",
@@ -847,7 +1177,7 @@
         name: "The Gift Edit",
         role: "Tiered Gifting · Linen Presentation",
         subject: "The Gift Edit: objects of lasting proportion",
-        preview: "Curated gifts under €500, under €1,000, and the statement gift with complimentary linen wrapping.",
+        time: "10:30 AM (3 weeks ago)",
         weight: "28.1 KB · ZERO CLIPPING",
         strategy: {
           goal: "Capture gifting demand across 3 distinct budgets while differentiating via luxury unboxing.",
@@ -865,14 +1195,14 @@
     ];
 
     let activeId = CAMPAIGNS[0].id;
-    let activeMode = "desktop"; // desktop | mobile | system
 
     const listEl = document.getElementById("campaignList");
     const frameEl = document.getElementById("emailFrame");
-    const shellEl = document.getElementById("frameShell");
+    const mailClientEl = document.getElementById("mailClient");
     const systemPanelEl = document.getElementById("systemPanel");
     const subjectEl = document.getElementById("subjectLine");
-    const previewEl = document.getElementById("previewLine");
+    const timeEl = document.getElementById("timestampLine");
+    const pagerEl = document.getElementById("pagerText");
     const openLinkEl = document.getElementById("openTabLink");
 
     const btnDesktop = document.getElementById("btnDesktop");
@@ -956,29 +1286,30 @@
     }
 
     function setMode(mode) {
-      activeMode = mode;
       btnDesktop.classList.toggle("active", mode === "desktop");
       btnMobile.classList.toggle("active", mode === "mobile");
       btnSystem.classList.toggle("active", mode === "system");
 
       if (mode === "system") {
-        shellEl.classList.add("hidden");
+        mailClientEl.classList.add("hidden");
         systemPanelEl.classList.add("visible");
       } else {
         systemPanelEl.classList.remove("visible");
-        shellEl.classList.remove("hidden");
-        shellEl.classList.toggle("mobile", mode === "mobile");
+        mailClientEl.classList.remove("hidden");
+        mailClientEl.classList.toggle("mobile", mode === "mobile");
       }
     }
 
     function selectCampaign(id) {
-      const c = CAMPAIGNS.find((item) => item.id === id) || CAMPAIGNS[0];
+      const idx = Math.max(0, CAMPAIGNS.findIndex((item) => item.id === id));
+      const c = CAMPAIGNS[idx];
       activeId = c.id;
       const src = `${c.id}/index-editorial.html`;
       frameEl.src = src;
       openLinkEl.href = src;
       subjectEl.textContent = c.subject;
-      previewEl.textContent = c.preview;
+      timeEl.textContent = c.time;
+      pagerEl.textContent = `${idx + 1} of ${CAMPAIGNS.length}`;
       if (window.location.hash !== `#${c.id}`) {
         history.replaceState(null, "", `#${c.id}`);
       }
@@ -986,17 +1317,21 @@
       renderNav();
     }
 
+    function stepCampaign(delta) {
+      const idx = CAMPAIGNS.findIndex((c) => c.id === activeId);
+      const nextIdx = (idx + delta + CAMPAIGNS.length) % CAMPAIGNS.length;
+      selectCampaign(CAMPAIGNS[nextIdx].id);
+    }
+
     btnDesktop.addEventListener("click", () => setMode("desktop"));
     btnMobile.addEventListener("click", () => setMode("mobile"));
     btnSystem.addEventListener("click", () => setMode("system"));
+    document.getElementById("btnPrev").addEventListener("click", () => stepCampaign(-1));
+    document.getElementById("btnNext").addEventListener("click", () => stepCampaign(1));
 
     document.addEventListener("keydown", (e) => {
-      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-      const idx = CAMPAIGNS.findIndex((c) => c.id === activeId);
-      const nextIdx = e.key === "ArrowRight"
-        ? (idx + 1) % CAMPAIGNS.length
-        : (idx - 1 + CAMPAIGNS.length) % CAMPAIGNS.length;
-      selectCampaign(CAMPAIGNS[nextIdx].id);
+      if (e.key === "ArrowRight") stepCampaign(1);
+      if (e.key === "ArrowLeft") stepCampaign(-1);
     });
 
     renderSwatches();
