@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maison Sol&egrave;ne — Luxury DTC Email Design System (Live HTML Showcase)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #16222C;
+      --ink-deep: #101A22;
+      --ink-border: #2A3844;
+      --oxblood: #63252C;
+      --oxblood-soft: #C05A66;
+      --chalk: #FCFBF8;
+      --limestone: #F6F3EE;
+      --stone: #EAE4DA;
+      --canvas: #ECE7DF;
+      --text-body: #3D3934;
+      --text-muted: #6C675F;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--canvas);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      background: var(--ink);
+      color: var(--chalk);
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid var(--ink-border);
+      overflow-y: auto;
+    }
+
+    .brand-header {
+      padding: 28px 26px 22px 26px;
+      border-bottom: 1px solid var(--ink-border);
+    }
+
+    .brand-eyebrow {
+      font-size: 11px;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: #DFD8CC;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .brand-eyebrow span { color: var(--oxblood-soft); }
+
+    .brand-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 26px;
+      line-height: 32px;
+      font-weight: 500;
+      color: var(--chalk);
+      margin-bottom: 8px;
+    }
+
+    .brand-sub {
+      font-size: 13px;
+      line-height: 20px;
+      color: #D5CEC4;
+      font-weight: 400;
+    }
+
+    .campaign-list {
+      padding: 14px 12px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .campaign-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      color: #EAE4DC;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-family: inherit;
+    }
+
+    .campaign-btn:hover {
+      background: rgba(252, 251, 248, 0.06);
+    }
+
+    .campaign-btn.active {
+      background: rgba(252, 251, 248, 0.11);
+      border-color: rgba(252, 251, 248, 0.22);
+    }
+
+    .campaign-num {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 16px;
+      line-height: 20px;
+      font-weight: 600;
+      color: var(--oxblood-soft);
+      min-width: 24px;
+    }
+
+    .campaign-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .campaign-name {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 600;
+      color: var(--chalk);
+      margin-bottom: 2px;
+    }
+
+    .campaign-role {
+      font-size: 11.5px;
+      line-height: 16px;
+      color: #B8AFA2;
+      font-weight: 500;
+    }
+
+    .sidebar-footer {
+      padding: 18px 24px 22px 24px;
+      border-top: 1px solid var(--ink-border);
+      background: var(--ink-deep);
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 14px;
+    }
+
+    .spec-item {
+      font-size: 11.5px;
+      line-height: 16px;
+      color: #D5CEC4;
+    }
+
+    .spec-item strong {
+      display: block;
+      color: var(--chalk);
+      font-weight: 600;
+      font-size: 12.5px;
+    }
+
+    /* MAIN VIEWPORT AREA */
+    .main {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+      background: var(--canvas);
+    }
+
+    .toolbar {
+      background: var(--chalk);
+      border-bottom: 1px solid #D3CBBF;
+      padding: 14px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .inbox-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .inbox-subject {
+      font-size: 15px;
+      line-height: 21px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .inbox-preview {
+      font-size: 13px;
+      line-height: 18px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      border: 1px solid #C9C0B3;
+      background: var(--limestone);
+    }
+
+    .seg-btn {
+      background: transparent;
+      border: 0;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text-body);
+      cursor: pointer;
+    }
+
+    .seg-btn.active {
+      background: var(--ink);
+      color: var(--chalk);
+    }
+
+    .open-link {
+      display: inline-block;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--ink);
+      border: 1px solid var(--ink);
+      text-decoration: none;
+    }
+
+    .open-link:hover {
+      background: var(--ink);
+      color: var(--chalk);
+    }
+
+    /* PREVIEW STAGE */
+    .stage {
+      flex: 1;
+      overflow: auto;
+      padding: 28px 24px 48px 24px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .frame-shell {
+      background: var(--chalk);
+      box-shadow: 0 22px 54px rgba(22, 34, 44, 0.16);
+      transition: width 0.22s ease, border-radius 0.22s ease, padding 0.22s ease;
+      width: 640px;
+      max-width: 100%;
+    }
+
+    .frame-shell.mobile {
+      width: 414px;
+      background: var(--ink);
+      padding: 12px;
+      border-radius: 32px;
+    }
+
+    .frame-shell iframe {
+      display: block;
+      width: 100%;
+      height: calc(100vh - 140px);
+      min-height: 760px;
+      border: 0;
+      background: #ECE7DF;
+    }
+
+    .frame-shell.mobile iframe {
+      border-radius: 22px;
+      height: 740px;
+      min-height: 740px;
+    }
+
+    @media (max-width: 960px) {
+      .app {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+        height: auto;
+        overflow: visible;
+      }
+      .sidebar {
+        height: auto;
+      }
+      .campaign-list {
+        flex-direction: row;
+        overflow-x: auto;
+        padding: 10px 12px;
+      }
+      .campaign-btn {
+        min-width: 200px;
+      }
+      .sidebar-footer { display: none; }
+      .main {
+        height: auto;
+        overflow: visible;
+      }
+      .frame-shell iframe {
+        height: 82vh;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand-header">
+        <div class="brand-eyebrow">MAISON SOL&Egrave;NE <span>&middot;</span> LIVE HTML</div>
+        <h1 class="brand-title">Retention Email Suite</h1>
+        <p class="brand-sub">8 responsive luxury DTC campaigns engineered for Klaviyo &amp; Shopify. Click any send below to inspect desktop and mobile layouts live.</p>
+      </div>
+
+      <nav class="campaign-list" id="campaignList" aria-label="Email campaigns"></nav>
+
+      <div class="sidebar-footer">
+        <div class="spec-grid">
+          <div class="spec-item"><strong>8 Campaigns</strong>Full monthly lifecycle</div>
+          <div class="spec-item"><strong>26&ndash;31 KB</strong>Zero Gmail clipping</div>
+          <div class="spec-item"><strong>100% Live Text</strong>Never image-only</div>
+          <div class="spec-item"><strong>MSO &amp; 480px</strong>Outlook &amp; mobile safe</div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="toolbar">
+        <div class="inbox-meta">
+          <div class="inbox-subject" id="subjectLine">Resort 2027: The Limestone Study</div>
+          <div class="inbox-preview" id="previewLine">Sculptural womenswear from Antwerp in unbleached Belgian linen, double-faced slate wool, and matte silk.</div>
+        </div>
+
+        <div class="controls">
+          <div class="seg-group" role="group" aria-label="Viewport mode">
+            <button class="seg-btn active" id="btnDesktop" type="button">Desktop</button>
+            <button class="seg-btn" id="btnMobile" type="button">Mobile</button>
+          </div>
+          <div class="seg-group" role="group" aria-label="Design version">
+            <button class="seg-btn active" id="btnEditorial" type="button">Editorial</button>
+            <button class="seg-btn" id="btnClassic" type="button">Classic</button>
+          </div>
+          <a class="open-link" id="openTabLink" href="01-launch/index-editorial.html" target="_blank" rel="noopener">Open Tab &nearr;</a>
+        </div>
+      </header>
+
+      <section class="stage">
+        <div class="frame-shell" id="frameShell">
+          <iframe id="emailFrame" title="Email Preview" src="01-launch/index-editorial.html"></iframe>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const CAMPAIGNS = [
+      {
+        id: "01-launch",
+        num: "01",
+        name: "Collection Launch",
+        role: "Resort 2027 · The Limestone Study",
+        subject: "Resort 2027: The Limestone Study",
+        preview: "Sculptural womenswear from Antwerp in unbleached Belgian linen, double-faced slate wool, and matte silk."
+      },
+      {
+        id: "02-editorial",
+        num: "02",
+        name: "Atelier Craft Journal",
+        role: "Storytelling · 4-Step Making-Of",
+        subject: "Inside the atelier: the making of the Scheldt Trench",
+        preview: "Fourteen hours of handwork in Antwerp, from double-faced slate wool to the final press."
+      },
+      {
+        id: "03-spotlight",
+        num: "03",
+        name: "Piece Spotlight",
+        role: "Merchandising · One Piece, Three Ways",
+        subject: "The Oxblood Silk Tunic, three ways",
+        preview: "Heavyweight 30-momme matte crepe de chine styled for daylight, tailored layering, and evening."
+      },
+      {
+        id: "04-bestsellers",
+        num: "04",
+        name: "Permanent Wardrobe",
+        role: "Social Proof · Client Quotes",
+        subject: "The pieces our clients return for",
+        preview: "Six permanent silhouettes and objects from Antwerp, in the words of the women who wear them."
+      },
+      {
+        id: "05-vip-early-access",
+        num: "05",
+        name: "VIP Early Access",
+        role: "Private Client · 48-Hour Preview",
+        subject: "Private preview: Edition II opens for forty-eight hours",
+        preview: "A quiet window for private clients. Reply with your preferred piece and size to reserve."
+      },
+      {
+        id: "06-event",
+        num: "06",
+        name: "Atelier Evening RSVP",
+        role: "Event Invitation · 30 Guests",
+        subject: "You are invited: an evening at the Antwerp atelier",
+        preview: "Thursday, 14 January 2027 at Rue de l'Atelier 1. Champagne, archive presentation, and private fittings."
+      },
+      {
+        id: "07-private-sale",
+        num: "07",
+        name: "End-of-Season Private Sale",
+        role: "Archive Markdown · Code SOLENE30",
+        subject: "End-of-season private sale: up to 30% off",
+        preview: "Private access to selected previous-season pieces with code SOLENE30."
+      },
+      {
+        id: "08-gift-guide",
+        num: "08",
+        name: "The Gift Edit",
+        role: "Tiered Gifting · Linen Presentation",
+        subject: "The Gift Edit: objects of lasting proportion",
+        preview: "Curated gifts under €500, under €1,000, and the statement gift with complimentary linen wrapping."
+      }
+    ];
+
+    let activeId = CAMPAIGNS[0].id;
+    let version = "index-editorial.html";
+
+    const listEl = document.getElementById("campaignList");
+    const frameEl = document.getElementById("emailFrame");
+    const shellEl = document.getElementById("frameShell");
+    const subjectEl = document.getElementById("subjectLine");
+    const previewEl = document.getElementById("previewLine");
+    const openLinkEl = document.getElementById("openTabLink");
+
+    function renderNav() {
+      listEl.innerHTML = "";
+      CAMPAIGNS.forEach((c) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "campaign-btn" + (c.id === activeId ? " active" : "");
+        btn.innerHTML = `
+          <span class="campaign-num">${c.num}</span>
+          <span class="campaign-info">
+            <div class="campaign-name">${c.name}</div>
+            <div class="campaign-role">${c.role}</div>
+          </span>
+        `;
+        btn.addEventListener("click", () => selectCampaign(c.id));
+        listEl.appendChild(btn);
+      });
+    }
+
+    function selectCampaign(id) {
+      const c = CAMPAIGNS.find((item) => item.id === id) || CAMPAIGNS[0];
+      activeId = c.id;
+      const src = `${c.id}/${version}`;
+      frameEl.src = src;
+      openLinkEl.href = src;
+      subjectEl.textContent = c.subject;
+      previewEl.textContent = c.preview;
+      if (window.location.hash !== `#${c.id}`) {
+        history.replaceState(null, "", `#${c.id}`);
+      }
+      renderNav();
+    }
+
+    document.getElementById("btnDesktop").addEventListener("click", () => {
+      shellEl.classList.remove("mobile");
+      document.getElementById("btnDesktop").classList.add("active");
+      document.getElementById("btnMobile").classList.remove("active");
+    });
+
+    document.getElementById("btnMobile").addEventListener("click", () => {
+      shellEl.classList.add("mobile");
+      document.getElementById("btnMobile").classList.add("active");
+      document.getElementById("btnDesktop").classList.remove("active");
+    });
+
+    document.getElementById("btnEditorial").addEventListener("click", () => {
+      version = "index-editorial.html";
+      document.getElementById("btnEditorial").classList.add("active");
+      document.getElementById("btnClassic").classList.remove("active");
+      selectCampaign(activeId);
+    });
+
+    document.getElementById("btnClassic").addEventListener("click", () => {
+      version = "index.html";
+      document.getElementById("btnClassic").classList.add("active");
+      document.getElementById("btnEditorial").classList.remove("active");
+      selectCampaign(activeId);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const idx = CAMPAIGNS.findIndex((c) => c.id === activeId);
+      const nextIdx = e.key === "ArrowRight"
+        ? (idx + 1) % CAMPAIGNS.length
+        : (idx - 1 + CAMPAIGNS.length) % CAMPAIGNS.length;
+      selectCampaign(CAMPAIGNS[nextIdx].id);
+    });
+
+    const initialHash = window.location.hash.replace("#", "");
+    selectCampaign(CAMPAIGNS.some((c) => c.id === initialHash) ? initialHash : CAMPAIGNS[0].id);
+  </script>
+</body>
+</html>
