@@ -266,16 +266,20 @@
     }
 
     .frame-shell {
-      background: var(--chalk);
+      background: var(--canvas);
       box-shadow: 0 22px 54px rgba(22, 34, 44, 0.16);
+      border: 1px solid #D3CBBF;
+      border-radius: 10px;
+      overflow: hidden;
       transition: width 0.22s ease, border-radius 0.22s ease, padding 0.22s ease;
-      width: 640px;
+      width: 860px;
       max-width: 100%;
     }
 
     .frame-shell.mobile {
       width: 414px;
       background: var(--ink);
+      border: 0;
       padding: 12px;
       border-radius: 32px;
     }
@@ -356,10 +360,6 @@
           <div class="seg-group" role="group" aria-label="Viewport mode">
             <button class="seg-btn active" id="btnDesktop" type="button">Desktop</button>
             <button class="seg-btn" id="btnMobile" type="button">Mobile</button>
-          </div>
-          <div class="seg-group" role="group" aria-label="Design version">
-            <button class="seg-btn active" id="btnEditorial" type="button">Editorial</button>
-            <button class="seg-btn" id="btnClassic" type="button">Classic</button>
           </div>
           <a class="open-link" id="openTabLink" href="01-launch/index-editorial.html" target="_blank" rel="noopener">Open Tab &nearr;</a>
         </div>
@@ -493,20 +493,6 @@
       shellEl.classList.add("mobile");
       document.getElementById("btnMobile").classList.add("active");
       document.getElementById("btnDesktop").classList.remove("active");
-    });
-
-    document.getElementById("btnEditorial").addEventListener("click", () => {
-      version = "index-editorial.html";
-      document.getElementById("btnEditorial").classList.add("active");
-      document.getElementById("btnClassic").classList.remove("active");
-      selectCampaign(activeId);
-    });
-
-    document.getElementById("btnClassic").addEventListener("click", () => {
-      version = "index.html";
-      document.getElementById("btnClassic").classList.add("active");
-      document.getElementById("btnEditorial").classList.remove("active");
-      selectCampaign(activeId);
     });
 
     document.addEventListener("keydown", (e) => {
