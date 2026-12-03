@@ -233,6 +233,10 @@
       cursor: pointer;
     }
 
+    .seg-btn:hover {
+      background: rgba(22, 34, 44, 0.06);
+    }
+
     .seg-btn.active {
       background: var(--ink);
       color: var(--chalk);
@@ -284,6 +288,10 @@
       border-radius: 32px;
     }
 
+    .frame-shell.hidden {
+      display: none;
+    }
+
     .frame-shell iframe {
       display: block;
       width: 100%;
@@ -299,6 +307,268 @@
       min-height: 740px;
     }
 
+    /* DESIGN SYSTEM PANEL */
+    .system-panel {
+      display: none;
+      width: 920px;
+      max-width: 100%;
+      background: var(--chalk);
+      border: 1px solid #D3CBBF;
+      box-shadow: 0 22px 54px rgba(22, 34, 44, 0.14);
+      padding: 40px 44px 46px 44px;
+    }
+
+    .system-panel.visible {
+      display: block;
+    }
+
+    .sys-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 1px solid #DDD6CA;
+      padding-bottom: 22px;
+      margin-bottom: 30px;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .sys-kicker {
+      font-size: 11.5px;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: var(--oxblood);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .sys-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 32px;
+      line-height: 38px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .sys-badge {
+      background: var(--ink);
+      color: var(--chalk);
+      font-size: 11px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      font-weight: 600;
+      padding: 9px 15px;
+    }
+
+    .sys-section {
+      margin-bottom: 34px;
+    }
+
+    .sys-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .sys-label {
+      font-size: 11.5px;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: var(--oxblood);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    /* Klaviyo Strategy Grid */
+    .strategy-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .strategy-card {
+      background: var(--limestone);
+      padding: 18px 20px;
+      border-left: 2px solid var(--ink);
+    }
+
+    .strategy-card.accent {
+      border-left-color: var(--oxblood);
+    }
+
+    .strategy-key {
+      font-size: 11px;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .strategy-val {
+      font-size: 14px;
+      line-height: 21px;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* Layout Blueprint Stack */
+    .anatomy-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid #DDD6CA;
+    }
+
+    .anatomy-row {
+      display: grid;
+      grid-template-columns: 44px 190px 1fr 140px;
+      gap: 16px;
+      align-items: center;
+      padding: 14px 4px;
+      border-bottom: 1px solid #E5DFD5;
+    }
+
+    .anatomy-idx {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--oxblood);
+    }
+
+    .anatomy-block {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .anatomy-note {
+      font-size: 13px;
+      line-height: 19px;
+      color: var(--text-body);
+    }
+
+    .surface-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--text-body);
+      justify-content: flex-end;
+    }
+
+    .surface-dot {
+      width: 12px;
+      height: 12px;
+      border: 1px solid rgba(22, 34, 44, 0.25);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    /* Tokens Grid */
+    .tokens-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .swatch-card {
+      border: 1px solid #DDD6CA;
+      background: #FFFFFF;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    .swatch-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .swatch-fill {
+      height: 56px;
+    }
+
+    .swatch-meta {
+      padding: 9px 10px;
+    }
+
+    .swatch-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .swatch-hex {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .type-specimen {
+      background: var(--limestone);
+      padding: 22px 24px;
+      border-left: 3px solid var(--oxblood);
+      margin-bottom: 14px;
+    }
+
+    .type-h {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 26px;
+      line-height: 32px;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .type-p {
+      font-size: 13.5px;
+      line-height: 21px;
+      color: var(--text-body);
+      margin-bottom: 10px;
+    }
+
+    .type-m {
+      font-size: 11px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .eng-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .eng-card {
+      background: var(--ink);
+      color: var(--chalk);
+      padding: 16px 16px;
+    }
+
+    .eng-num {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 22px;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .eng-lbl {
+      font-size: 11px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #DFD8CC;
+      font-weight: 600;
+    }
+
     @media (max-width: 960px) {
       .app {
         grid-template-columns: 1fr;
@@ -306,25 +576,20 @@
         height: auto;
         overflow: visible;
       }
-      .sidebar {
-        height: auto;
-      }
+      .sidebar { height: auto; }
       .campaign-list {
         flex-direction: row;
         overflow-x: auto;
         padding: 10px 12px;
       }
-      .campaign-btn {
-        min-width: 200px;
-      }
+      .campaign-btn { min-width: 200px; }
       .sidebar-footer { display: none; }
-      .main {
-        height: auto;
-        overflow: visible;
-      }
-      .frame-shell iframe {
-        height: 82vh;
-      }
+      .main { height: auto; overflow: visible; }
+      .frame-shell iframe { height: 82vh; }
+      .system-panel { padding: 26px 22px; }
+      .strategy-grid, .tokens-grid, .eng-row { grid-template-columns: 1fr; }
+      .anatomy-row { grid-template-columns: 36px 1fr; }
+      .surface-pill { justify-content: flex-start; }
     }
   </style>
 </head>
@@ -334,7 +599,7 @@
       <div class="brand-header">
         <div class="brand-eyebrow">MAISON SOL&Egrave;NE <span>&middot;</span> LIVE HTML</div>
         <h1 class="brand-title">Retention Email Suite</h1>
-        <p class="brand-sub">8 responsive luxury DTC campaigns engineered for Klaviyo &amp; Shopify. Click any send below to inspect desktop and mobile layouts live.</p>
+        <p class="brand-sub">8 responsive luxury DTC campaigns engineered for Klaviyo &amp; Shopify. Inspect live Desktop, Mobile, and Design System specs.</p>
       </div>
 
       <nav class="campaign-list" id="campaignList" aria-label="Email campaigns"></nav>
@@ -357,9 +622,10 @@
         </div>
 
         <div class="controls">
-          <div class="seg-group" role="group" aria-label="Viewport mode">
+          <div class="seg-group" role="group" aria-label="View mode">
             <button class="seg-btn active" id="btnDesktop" type="button">Desktop</button>
             <button class="seg-btn" id="btnMobile" type="button">Mobile</button>
+            <button class="seg-btn" id="btnSystem" type="button">Design System</button>
           </div>
           <a class="open-link" id="openTabLink" href="01-launch/index-editorial.html" target="_blank" rel="noopener">Open Tab &nearr;</a>
         </div>
@@ -369,11 +635,60 @@
         <div class="frame-shell" id="frameShell">
           <iframe id="emailFrame" title="Email Preview" src="01-launch/index-editorial.html"></iframe>
         </div>
+
+        <article class="system-panel" id="systemPanel" aria-label="Email Design System and Klaviyo Strategy">
+          <div class="sys-header">
+            <div>
+              <div class="sys-kicker" id="sysKicker">01 &middot; CAMPAIGN ARCHITECTURE &amp; KLAVIYO STRATEGY</div>
+              <h2 class="sys-title" id="sysTitle">Collection Launch — The Limestone Study</h2>
+            </div>
+            <div class="sys-badge" id="sysWeight">30.6 KB &middot; ZERO CLIPPING</div>
+          </div>
+
+          <div class="sys-section">
+            <div class="sys-label">Klaviyo Retention Strategy</div>
+            <div class="strategy-grid" id="strategyGrid"></div>
+          </div>
+
+          <div class="sys-section">
+            <div class="sys-label">Section-by-Section Layout Anatomy</div>
+            <div class="anatomy-list" id="anatomyList"></div>
+          </div>
+
+          <div class="sys-section">
+            <div class="sys-label">Shared Brand Palette &amp; Typography Tokens</div>
+            <div class="tokens-grid">
+              <div class="swatch-grid" id="swatchGrid"></div>
+              <div>
+                <div class="type-specimen">
+                  <div class="type-h">Playfair Display &mdash; Editorial Authority</div>
+                  <div class="type-p">Paired with Inter 400/500/600 for crisp mobile body copy, pricing, and tracked metadata. Never uses thin 300 hairlines or image-only text.</div>
+                  <div class="type-m">SERIF: PLAYFAIR DISPLAY 500/600 &middot; SANS: INTER 400/500/600</div>
+                </div>
+                <div class="eng-row">
+                  <div class="eng-card"><div class="eng-num">600px</div><div class="eng-lbl">Desktop Max</div></div>
+                  <div class="eng-card"><div class="eng-num">480px</div><div class="eng-lbl">Mobile Stack</div></div>
+                  <div class="eng-card"><div class="eng-num">100%</div><div class="eng-lbl">Live HTML</div></div>
+                  <div class="eng-card"><div class="eng-num">MSO</div><div class="eng-lbl">Outlook Safe</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
       </section>
     </main>
   </div>
 
   <script>
+    const PALETTE = [
+      { name: "Deep Ink Blue", hex: "#16222C" },
+      { name: "Oxblood", hex: "#63252C" },
+      { name: "Muted Taupe", hex: "#6C675F" },
+      { name: "Warm Stone", hex: "#EAE4DA" },
+      { name: "Warm Limestone", hex: "#F6F3EE" },
+      { name: "Chalk", hex: "#FCFBF8" }
+    ];
+
     const CAMPAIGNS = [
       {
         id: "01-launch",
@@ -381,7 +696,22 @@
         name: "Collection Launch",
         role: "Resort 2027 · The Limestone Study",
         subject: "Resort 2027: The Limestone Study",
-        preview: "Sculptural womenswear from Antwerp in unbleached Belgian linen, double-faced slate wool, and matte silk."
+        preview: "Sculptural womenswear from Antwerp in unbleached Belgian linen, double-faced slate wool, and matte silk.",
+        weight: "30.6 KB · ZERO CLIPPING",
+        strategy: {
+          goal: "Drive high-AOV first-week collection revenue while anchoring brand positioning.",
+          target: "Engaged 60d + Resort 2027 Waitlist + Past Outerwear/Tailoring Buyers",
+          exclude: "Unengaged 120d+, Suppressed/Bounced, Purchased in last 48 hours",
+          kpi: "Revenue Per Recipient (RPR), Placed Order Rate, Hero Collection CTR"
+        },
+        anatomy: [
+          { idx: "01", block: "Centered Masthead", note: "Wide-tracked serif house wordmark with Antwerp · Resort 2027 sub-line.", surface: "Chalk", hex: "#FCFBF8" },
+          { idx: "02", block: "Deep Ink Framed Hero", note: "Full-bleed dark contrast frame + Chalk primary CTA button above the fold.", surface: "Deep Ink", hex: "#16222C" },
+          { idx: "03", block: "Zero-Gutter Category Strip", note: "3 touching portrait tiles (Outerwear, Tailoring, Leather) for fast browse entry.", surface: "Chalk", hex: "#FCFBF8" },
+          { idx: "04", block: "Staggered 2×2 Grid", note: "Borderless 56%/44% & 44%/56% alternating rows showcasing 4 hero pieces.", surface: "Limestone", hex: "#F6F3EE" },
+          { idx: "05", block: "Mid-Email Dark Break", note: "Antwerp Atelier photography + Form Before Ornament manifesto.", surface: "Deep Ink", hex: "#16222C" },
+          { idx: "06", block: "Private Appointments", note: "Borderless invitation with outlined CTA + minimal 2-column dark footer.", surface: "Chalk", hex: "#FCFBF8" }
+        ]
       },
       {
         id: "02-editorial",
@@ -389,7 +719,21 @@
         name: "Atelier Craft Journal",
         role: "Storytelling · 4-Step Making-Of",
         subject: "Inside the atelier: the making of the Scheldt Trench",
-        preview: "Fourteen hours of handwork in Antwerp, from double-faced slate wool to the final press."
+        preview: "Fourteen hours of handwork in Antwerp, from double-faced slate wool to the final press.",
+        weight: "24.8 KB · ZERO CLIPPING",
+        strategy: {
+          goal: "Justify €1,480 outerwear price point via craftsmanship proof without discounting.",
+          target: "Engaged 90d + Viewed Outerwear / Trench PDP (Non-Purchasers)",
+          exclude: "Already Purchased The Scheldt Trench, Unengaged 120d+",
+          kpi: "Trench PDP Click Rate, Assisted Conversion Value, Unsubscribe Rate (<0.15%)"
+        },
+        anatomy: [
+          { idx: "01", block: "Deep Ink Magazine Cover", note: "Atelier Journal No. 04 opener framing tailor chalk-marking photography.", surface: "Deep Ink", hex: "#16222C" },
+          { idx: "02", block: "Craft Steps 01 & 02", note: "Numbered serif steps detailing unlined double-faced wool and grain cutting.", surface: "Chalk", hex: "#FCFBF8" },
+          { idx: "03", block: "Staggered Craft Diptych", note: "56%/44% zero-gutter close-up of wool bolts and invisible blind stitching.", surface: "Limestone", hex: "#F6F3EE" },
+          { idx: "04", block: "Craft Steps 03 & 04", note: "Hand-felled seams and cedar steam sculpting + wide atelier press study.", surface: "Limestone", hex: "#F6F3EE" },
+          { idx: "05", block: "Dark-Ink Product Split", note: "Single focused conversion block for The Scheldt Trench (€1,480) + Chalk CTA.", surface: "Deep Ink", hex: "#16222C" }
+        ]
       },
       {
         id: "03-spotlight",
@@ -397,7 +741,20 @@
         name: "Piece Spotlight",
         role: "Merchandising · One Piece, Three Ways",
         subject: "The Oxblood Silk Tunic, three ways",
-        preview: "Heavyweight 30-momme matte crepe de chine styled for daylight, tailored layering, and evening."
+        preview: "Heavyweight 30-momme matte crepe de chine styled for daylight, tailored layering, and evening.",
+        weight: "23.2 KB · ZERO CLIPPING",
+        strategy: {
+          goal: "Lift multi-item AOV by showing 3 styling occasions and direct cross-sell pairings.",
+          target: "Engaged 60d + Past Tops/Dresses Buyers + Active Site Browsers",
+          exclude: "Purchased Oxblood Silk Tunic, Purchased last 7d, Unengaged 120d+",
+          kpi: "AOV Lift (Multi-Unit Orders), Tunic Placed Order Rate, Cross-Sell CTR"
+        },
+        anatomy: [
+          { idx: "01", block: "Deep Ink Framed Hero", note: "Look 01 (Daylight) hero portrait + €740 price anchor + Chalk CTA.", surface: "Deep Ink", hex: "#16222C" },
+          { idx: "02", block: "Daylight Styling Note", note: "Editorial styling tip with direct cross-sell to Pleated Stone Wool Trouser.", surface: "Chalk", hex: "#FCFBF8" },
+          { idx: "03", block: "Staggered Looks 02 & 03", note: "Zero-gutter 56%/44% pair contrasting Layered tailoring vs. Evening silk.", surface: "Limestone", hex: "#F6F3EE" },
+          { idx: "04", block: "Material Dossier & CTA", note: "30-momme crepe de chine specification + closing dark-ink button.", surface: "Warm Stone", hex: "#EAE4DA" }
+        ]
       },
       {
         id: "04-bestsellers",
@@ -405,7 +762,21 @@
         name: "Permanent Wardrobe",
         role: "Social Proof · Client Quotes",
         subject: "The pieces our clients return for",
-        preview: "Six permanent silhouettes and objects from Antwerp, in the words of the women who wear them."
+        preview: "Six permanent silhouettes and objects from Antwerp, in the words of the women who wear them.",
+        weight: "26.4 KB · ZERO CLIPPING",
+        strategy: {
+          goal: "Convert first-time subscribers into buyers using luxury-appropriate social proof.",
+          target: "Never Purchased (Engaged 60d) + 1x Buyers (30–90d Post-Purchase)",
+          exclude: "Purchased last 14d, Unengaged 120d+",
+          kpi: "First-Time Conversion Rate, Repeat Purchase Rate, RPR"
+        },
+        anatomy: [
+          { idx: "01", block: "Deep Ink Editorial Opener", note: "High-contrast typographic header with Oxblood rule + Explore Archive CTA.", surface: "Deep Ink", hex: "#16222C" },
+          { idx: "02", block: "Staggered Pair 1", note: "56%/44% Knitwear & Top-Handle paired with italic serif client quotes.", surface: "Limestone", hex: "#F6F3EE" },
+          { idx: "03", block: "Reversed Staggered Pair 2", note: "44%/56% Poplin Shirt & Stone Trouser with editorial testimonials.", surface: "Chalk", hex: "#FCFBF8" },
+          { idx: "04", block: "Dark-Ink Still-Life Split", note: "Single flat-lay showcasing Belt + Bronze Cuff together (zero duplication).", surface: "Deep Ink", hex: "#16222C" },
+          { idx: "05", block: "Archive Closing Band", note: "Small-run positioning statement + solid ink CTA button.", surface: "Warm Stone", hex: "#EAE4DA" }
+        ]
       },
       {
         id: "05-vip-early-access",
@@ -413,7 +784,20 @@
         name: "VIP Early Access",
         role: "Private Client · 48-Hour Preview",
         subject: "Private preview: Edition II opens for forty-eight hours",
-        preview: "A quiet window for private clients. Reply with your preferred piece and size to reserve."
+        preview: "A quiet window for private clients. Reply with your preferred piece and size to reserve.",
+        weight: "22.5 KB · ZERO CLIPPING",
+        strategy: {
+          goal: "Reward top-tier LTV clients with zero-discount scarcity and personal concierge replies.",
+          target: "VIP Segment (2+ Orders OR Lifetime Spend > €1,500)",
+          exclude: "Non-VIP Subscribers, Suppressed/Bounced",
+          kpi: "VIP Conversion Rate, Reply-to-Reserve Rate, 90-Day VIP Retention"
+        },
+        anatomy: [
+          { idx: "01", block: "Borderless Director Letter", note: "Personal stationery dispatch signed by Atelier Director Claire Vermeulen.", surface: "Chalk", hex: "#FCFBF8" },
+          { idx: "02", block: "Numbered Edition Pair", note: "56%/44% zero-gutter preview of Edition of 25 Overcoat & Edition of 30 Skirt.", surface: "Limestone", hex: "#F6F3EE" },
+          { idx: "03", block: "Deep Ink Reservation Band", note: "Clear Thursday 10:00 CET deadline + Reply to Reserve primary CTA.", surface: "Deep Ink", hex: "#16222C" },
+          { idx: "04", block: "Concierge Service Bar", note: "Complimentary courier & Antwerp private fitting reassurance.", surface: "Warm Stone", hex: "#EAE4DA" }
+        ]
       },
       {
         id: "06-event",
@@ -421,7 +805,20 @@
         name: "Atelier Evening RSVP",
         role: "Event Invitation · 30 Guests",
         subject: "You are invited: an evening at the Antwerp atelier",
-        preview: "Thursday, 14 January 2027 at Rue de l'Atelier 1. Champagne, archive presentation, and private fittings."
+        preview: "Thursday, 14 January 2027 at Rue de l'Atelier 1. Champagne, archive presentation, and private fittings.",
+        weight: "22.9 KB · ZERO CLIPPING",
+        strategy: {
+          goal: "Drive high-LTV offline salon attendance and private fitting appointments.",
+          target: "Geo-Segmented (Belgium / Benelux / Paris) + VIP Private Clients",
+          exclude: "Outside Travel Radius, Unengaged 120d+",
+          kpi: "RSVP Fill Rate (30/30 Capacity), Daytime Appointment Bookings, Event AOV"
+        },
+        anatomy: [
+          { idx: "01", block: "Deep Ink Dusk Hero + RSVP", note: "Candlelit atelier scene with primary Confirm Attendance CTA above the fold.", surface: "Deep Ink", hex: "#16222C" },
+          { idx: "02", block: "3-Column Details Strip", note: "Borderless Date, Time, and Antwerp Address separated by fine hairlines.", surface: "Chalk", hex: "#FCFBF8" },
+          { idx: "03", block: "Order of the Evening", note: "Timed itinerary (18:30 Champagne · 19:15 Archive · 20:00 Private Fittings).", surface: "Limestone", hex: "#F6F3EE" },
+          { idx: "04", block: "Daytime Viewing Fallback", note: "Captures high-intent clients who cannot attend evening slot.", surface: "Warm Stone", hex: "#EAE4DA" }
+        ]
       },
       {
         id: "07-private-sale",
@@ -429,7 +826,20 @@
         name: "End-of-Season Private Sale",
         role: "Archive Markdown · Code SOLENE30",
         subject: "End-of-season private sale: up to 30% off",
-        preview: "Private access to selected previous-season pieces with code SOLENE30."
+        preview: "Private access to selected previous-season pieces with code SOLENE30.",
+        weight: "27.1 KB · ZERO CLIPPING",
+        strategy: {
+          goal: "Clear AW26 archive inventory at protected 25–30% markdowns without cheapening brand equity.",
+          target: "Engaged 90d + Past Buyers + High-Intent Site Visitors",
+          exclude: "Purchased Full-Price AW26 in last 14d, Unengaged 120d+",
+          kpi: "Archive Sell-Through Rate, Net Margin Retained, RPR"
+        },
+        anatomy: [
+          { idx: "01", block: "Deep Ink Sale Opener", note: "Restrained header, bordered SOLENE30 code plaque, and Chalk entry CTA.", surface: "Deep Ink", hex: "#16222C" },
+          { idx: "02", block: "Staggered Archive Pair 1", note: "56%/44% 30%-off outerwear & knitwear with subtle strikethrough pricing.", surface: "Limestone", hex: "#F6F3EE" },
+          { idx: "03", block: "Reversed Archive Pair 2", note: "44%/56% 25%-off tailoring & silk dress on alternating Chalk canvas.", surface: "Chalk", hex: "#FCFBF8" },
+          { idx: "04", block: "Calm Terms & Full Archive", note: "Online + in-atelier redemption note with 30-day return guarantee.", surface: "Warm Stone", hex: "#EAE4DA" }
+        ]
       },
       {
         id: "08-gift-guide",
@@ -437,19 +847,95 @@
         name: "The Gift Edit",
         role: "Tiered Gifting · Linen Presentation",
         subject: "The Gift Edit: objects of lasting proportion",
-        preview: "Curated gifts under €500, under €1,000, and the statement gift with complimentary linen wrapping."
+        preview: "Curated gifts under €500, under €1,000, and the statement gift with complimentary linen wrapping.",
+        weight: "28.1 KB · ZERO CLIPPING",
+        strategy: {
+          goal: "Capture gifting demand across 3 distinct budgets while differentiating via luxury unboxing.",
+          target: "Engaged 90d + Past Buyers + Holiday / Q4 Gift Shoppers",
+          exclude: "Unengaged 120d+, Suppressed/Bounced",
+          kpi: "Revenue Per Recipient (RPR), Gift Tier Click Share, Conversion Rate"
+        },
+        anatomy: [
+          { idx: "01", block: "Deep Ink Hero + Tier Nav", note: "Framed linen gift hero + quick-jump links (Under €500 · Under €1,000 · Statement).", surface: "Deep Ink", hex: "#16222C" },
+          { idx: "02", block: "Tier I — Under €500", note: "56%/44% borderless pair covering Scarf, Cardholder, Belt, and Bronze Cuff.", surface: "Limestone", hex: "#F6F3EE" },
+          { idx: "03", block: "Tiers II & III — Leather", note: "Reversed 44%/56% pairing Envelope Clutch (€790) & Top-Handle (€1,320).", surface: "Chalk", hex: "#FCFBF8" },
+          { idx: "04", block: "Dark-Ink Presentation", note: "Linen wrapping & handwritten cotton card feature + 3-col service strip.", surface: "Deep Ink", hex: "#16222C" }
+        ]
       }
     ];
 
     let activeId = CAMPAIGNS[0].id;
-    let version = "index-editorial.html";
+    let activeMode = "desktop"; // desktop | mobile | system
 
     const listEl = document.getElementById("campaignList");
     const frameEl = document.getElementById("emailFrame");
     const shellEl = document.getElementById("frameShell");
+    const systemPanelEl = document.getElementById("systemPanel");
     const subjectEl = document.getElementById("subjectLine");
     const previewEl = document.getElementById("previewLine");
     const openLinkEl = document.getElementById("openTabLink");
+
+    const btnDesktop = document.getElementById("btnDesktop");
+    const btnMobile = document.getElementById("btnMobile");
+    const btnSystem = document.getElementById("btnSystem");
+
+    function renderSwatches() {
+      const grid = document.getElementById("swatchGrid");
+      grid.innerHTML = PALETTE.map((c) => `
+        <div class="swatch-card" title="Click to copy ${c.hex}" data-hex="${c.hex}">
+          <div class="swatch-fill" style="background:${c.hex};"></div>
+          <div class="swatch-meta">
+            <div class="swatch-name">${c.name}</div>
+            <div class="swatch-hex">${c.hex}</div>
+          </div>
+        </div>
+      `).join("");
+
+      grid.querySelectorAll(".swatch-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const hex = card.getAttribute("data-hex");
+          if (navigator.clipboard) navigator.clipboard.writeText(hex);
+          const hexEl = card.querySelector(".swatch-hex");
+          const prev = hexEl.textContent;
+          hexEl.textContent = "Copied!";
+          setTimeout(() => { hexEl.textContent = prev; }, 900);
+        });
+      });
+    }
+
+    function renderSystemDetails(c) {
+      document.getElementById("sysKicker").textContent = `${c.num} · CAMPAIGN ARCHITECTURE & KLAVIYO STRATEGY`;
+      document.getElementById("sysTitle").textContent = `${c.name} — ${c.role.split("·")[0].trim()}`;
+      document.getElementById("sysWeight").textContent = c.weight;
+
+      document.getElementById("strategyGrid").innerHTML = `
+        <div class="strategy-card accent">
+          <div class="strategy-key">Campaign Goal</div>
+          <div class="strategy-val">${c.strategy.goal}</div>
+        </div>
+        <div class="strategy-card">
+          <div class="strategy-key">Primary Revenue KPI</div>
+          <div class="strategy-val">${c.strategy.kpi}</div>
+        </div>
+        <div class="strategy-card">
+          <div class="strategy-key">Target Segment</div>
+          <div class="strategy-val">${c.strategy.target}</div>
+        </div>
+        <div class="strategy-card">
+          <div class="strategy-key">Exclusion Guardrails</div>
+          <div class="strategy-val">${c.strategy.exclude}</div>
+        </div>
+      `;
+
+      document.getElementById("anatomyList").innerHTML = c.anatomy.map((row) => `
+        <div class="anatomy-row">
+          <div class="anatomy-idx">${row.idx}</div>
+          <div class="anatomy-block">${row.block}</div>
+          <div class="anatomy-note">${row.note}</div>
+          <div class="surface-pill"><span class="surface-dot" style="background:${row.hex};"></span>${row.surface}</div>
+        </div>
+      `).join("");
+    }
 
     function renderNav() {
       listEl.innerHTML = "";
@@ -469,10 +955,26 @@
       });
     }
 
+    function setMode(mode) {
+      activeMode = mode;
+      btnDesktop.classList.toggle("active", mode === "desktop");
+      btnMobile.classList.toggle("active", mode === "mobile");
+      btnSystem.classList.toggle("active", mode === "system");
+
+      if (mode === "system") {
+        shellEl.classList.add("hidden");
+        systemPanelEl.classList.add("visible");
+      } else {
+        systemPanelEl.classList.remove("visible");
+        shellEl.classList.remove("hidden");
+        shellEl.classList.toggle("mobile", mode === "mobile");
+      }
+    }
+
     function selectCampaign(id) {
       const c = CAMPAIGNS.find((item) => item.id === id) || CAMPAIGNS[0];
       activeId = c.id;
-      const src = `${c.id}/${version}`;
+      const src = `${c.id}/index-editorial.html`;
       frameEl.src = src;
       openLinkEl.href = src;
       subjectEl.textContent = c.subject;
@@ -480,20 +982,13 @@
       if (window.location.hash !== `#${c.id}`) {
         history.replaceState(null, "", `#${c.id}`);
       }
+      renderSystemDetails(c);
       renderNav();
     }
 
-    document.getElementById("btnDesktop").addEventListener("click", () => {
-      shellEl.classList.remove("mobile");
-      document.getElementById("btnDesktop").classList.add("active");
-      document.getElementById("btnMobile").classList.remove("active");
-    });
-
-    document.getElementById("btnMobile").addEventListener("click", () => {
-      shellEl.classList.add("mobile");
-      document.getElementById("btnMobile").classList.add("active");
-      document.getElementById("btnDesktop").classList.remove("active");
-    });
+    btnDesktop.addEventListener("click", () => setMode("desktop"));
+    btnMobile.addEventListener("click", () => setMode("mobile"));
+    btnSystem.addEventListener("click", () => setMode("system"));
 
     document.addEventListener("keydown", (e) => {
       if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
@@ -504,8 +999,10 @@
       selectCampaign(CAMPAIGNS[nextIdx].id);
     });
 
+    renderSwatches();
     const initialHash = window.location.hash.replace("#", "");
     selectCampaign(CAMPAIGNS.some((c) => c.id === initialHash) ? initialHash : CAMPAIGNS[0].id);
+    setMode("desktop");
   </script>
 </body>
 </html>
